@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumi Nails — студія манікюру у Львові (демо)</title>
+<meta name="description" content="Демо-лендінг студії манікюру: послуги, ціни, запис у Telegram або WhatsApp.">
+<style>
+  :root{
+    --ink:#2b2226; --muted:#6f6468; --bg:#fbf7f4; --card:#ffffff;
+    --rose:#c9627a; --rose-dark:#a94a62; --blush:#f3dfe2; --sand:#efe6dc;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:10;background:rgba(251,247,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid #eee3dc}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:Georgia,serif;font-size:22px;letter-spacing:.5px;text-decoration:none}
+  .logo span{color:var(--rose)}
+  .nav-links{display:flex;gap:26px;font-size:15px}
+  .nav-links a{text-decoration:none;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .lang{display:flex;border:1px solid #e4d6cf;border-radius:999px;overflow:hidden;font-size:13px}
+  .lang button{border:0;background:none;padding:6px 11px;cursor:pointer;color:var(--muted)}
+  .lang button.active{background:var(--ink);color:#fff}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 24px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--rose);color:#fff}
+  .btn-primary:hover{background:var(--rose-dark)}
+  .btn-ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+  .btn-sm{padding:9px 16px;font-size:14px}
+
+  /* hero */
+  .hero{padding:72px 0 64px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-block;background:var(--blush);color:var(--rose-dark);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:52px;margin-bottom:18px}
+  .hero h1 em{color:var(--rose);font-style:italic}
+  .hero p.lead{font-size:18px;color:var(--muted);max-width:480px;margin-bottom:28px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+  .stats{display:flex;gap:32px}
+  .stats b{display:block;font-family:Georgia,serif;font-size:26px}
+  .stats span{font-size:13px;color:var(--muted)}
+  .hero-art{position:relative;aspect-ratio:4/5;border-radius:28px;background:linear-gradient(160deg,#f4d6dc 0%,#e9b7c2 45%,#d98a9d 100%);overflow:hidden}
+  .hero-art .shape{position:absolute;border-radius:50%}
+  .s1{width:62%;aspect-ratio:1;background:rgba(255,255,255,.35);top:-8%;right:-10%}
+  .s2{width:40%;aspect-ratio:1;background:rgba(255,255,255,.25);bottom:8%;left:-8%}
+  .palette{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(3,58px);gap:16px}
+  .palette i{display:block;width:58px;height:86px;border-radius:30px 30px 14px 14px;box-shadow:0 10px 24px rgba(120,40,60,.22)}
+  .hero-card{position:absolute;left:18px;bottom:18px;background:#fff;border-radius:16px;padding:12px 16px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .hero-card b{display:block;font-size:14px}
+
+  section{padding:72px 0}
+  .section-head{text-align:center;max-width:600px;margin:0 auto 42px}
+  .section-head h2{font-size:38px;margin-bottom:10px}
+  .section-head p{color:var(--muted)}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .svc{background:var(--card);border-radius:var(--radius);padding:26px;border:1px solid #f0e6e0}
+  .svc h3{font-size:21px;margin-bottom:6px}
+  .svc p{color:var(--muted);font-size:15px;margin-bottom:16px}
+  .svc .meta{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+  .svc .price{font-weight:700;font-size:18px;color:var(--rose-dark)}
+
+  /* why */
+  .why{background:var(--sand)}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .why-item{background:rgba(255,255,255,.6);border-radius:var(--radius);padding:22px}
+  .why-item .ico{width:42px;height:42px;border-radius:12px;background:var(--rose);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:14px}
+  .why-item h3{font-size:18px;margin-bottom:6px}
+  .why-item p{font-size:14px;color:var(--muted)}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+  .step{padding:24px;border-radius:var(--radius);background:var(--card);border:1px solid #f0e6e0;position:relative}
+  .step::before{counter-increment:s;content:counter(s);font-family:Georgia,serif;font-size:40px;color:var(--blush);position:absolute;top:10px;right:18px}
+  .step h3{font-size:18px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:15px}
+
+  /* faq */
+  .faq{max-width:760px;margin:0 auto}
+  details{background:var(--card);border:1px solid #f0e6e0;border-radius:14px;padding:18px 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+  summary::after{content:"+";color:var(--rose);font-size:20px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin-top:10px}
+
+  /* cta */
+  .cta{background:var(--ink);color:#fff;border-radius:28px;padding:56px 40px;text-align:center}
+  .cta h2{font-size:36px;margin-bottom:12px}
+  .cta p{color:#d9cfd2;margin-bottom:26px}
+  .cta .btns{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+  .cta .btn-ghost{border-color:#fff;color:#fff}
+  .contacts{display:flex;justify-content:center;flex-wrap:wrap;gap:28px;margin-top:30px;font-size:14px;color:#d9cfd2}
+
+  footer{padding:28px 0 90px;text-align:center;font-size:13px;color:var(--muted)}
+  .demo-note{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;background:var(--blush);color:var(--rose-dark)}
+
+  /* sticky mobile booking */
+  .sticky-book{display:none}
+
+  @media (max-width:860px){
+    .nav-links{display:none}
+    .hero{padding:40px 0}
+    .hero-grid{grid-template-columns:1fr;gap:32px}
+    .hero h1{font-size:38px}
+    .hero-art{aspect-ratio:4/3}
+    .services,.steps{grid-template-columns:1fr}
+    .why-grid{grid-template-columns:1fr 1fr}
+    section{padding:52px 0}
+    .section-head h2{font-size:30px}
+    .cta{padding:40px 22px}
+    .sticky-book{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:20;justify-content:center;box-shadow:0 10px 30px rgba(169,74,98,.35)}
+    .nav-right .btn{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">Lumi<span>.</span>Nails</a>
+    <nav class="nav-links">
+      <a href="#services" data-i18n="nav_services">Послуги</a>
+      <a href="#why" data-i18n="nav_why">Чому ми</a>
+      <a href="#how" data-i18n="nav_how">Як записатися</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="uk" class="active">UA</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a class="btn btn-primary btn-sm js-book" href="#book" data-i18n="book">Записатися</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow" data-i18n="eyebrow">Студія манікюру · Львів, центр</span>
+        <h1 data-i18n-html="hero_title">Акуратний манікюр, <em>який тримається</em> 3–4 тижні</h1>
+        <p class="lead" data-i18n="hero_lead">Стерильні інструменти, якісні матеріали й майстри з досвідом. Запис за 30 секунд у Telegram або WhatsApp.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary js-book" href="#book" data-i18n="book_tg">Записатися в Telegram</a>
+          <a class="btn btn-ghost" href="#services" data-i18n="see_prices">Дивитися ціни</a>
+        </div>
+        <div class="stats">
+          <div><b>3–4</b><span data-i18n="stat1">тижні носіння</span></div>
+          <div><b>60+</b><span data-i18n="stat2">відтінків покриття</span></div>
+          <div><b>7</b><span data-i18n="stat3">днів на тиждень</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="shape s1"></div><div class="shape s2"></div>
+        <div class="palette">
+          <i style="background:#f6d3d9"></i><i style="background:#c9627a"></i><i style="background:#8c3a4f"></i>
+          <i style="background:#efe2d3"></i><i style="background:#d8a48f"></i><i style="background:#3b2a30"></i>
+        </div>
+        <div class="hero-card"><b data-i18n="card_title">Найближчий вільний час</b><span data-i18n="card_text">сьогодні о 16:30</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="services_title">Послуги та ціни</h2>
+        <p data-i18n="services_sub">Фіксовані ціни без прихованих доплат. Зняття попереднього покриття вже включено.</p>
+      </div>
+      <div class="services">
+        <article class="svc">
+          <h3 data-i18n="s1_t">Манікюр + покриття</h3>
+          <p data-i18n="s1_d">Апаратно-комбінований манікюр, вирівнювання і стійке покриття гель-лаком.</p>
+          <div class="meta"><span data-i18n="s1_m">1 год 30 хв</span><span class="price">750 ₴</span></div>
+        </article>
+        <article class="svc">
+          <h3 data-i18n="s2_t">Нарощування</h3>
+          <p data-i18n="s2_d">Нарощування гелем будь-якої форми й довжини з покриттям в один колір.</p>
+          <div class="meta"><span data-i18n="s2_m">2 год 30 хв</span><span class="price">1 100 ₴</span></div>
+        </article>
+        <article class="svc">
+          <h3 data-i18n="s3_t">Педикюр + покриття</h3>
+          <p data-i18n="s3_d">Обробка стоп і пальців, покриття гель-лаком, догляд кремом.</p>
+          <div class="meta"><span data-i18n="s3_m">1 год 45 хв</span><span class="price">900 ₴</span></div>
+        </article>
+        <article class="svc">
+          <h3 data-i18n="s4_t">Манікюр без покриття</h3>
+          <p data-i18n="s4_d">Догляд за кутикулою й формою нігтів, натуральний вигляд.</p>
+          <div class="meta"><span data-i18n="s4_m">45 хв</span><span class="price">400 ₴</span></div>
+        </article>
+        <article class="svc">
+          <h3 data-i18n="s5_t">Дизайн</h3>
+          <p data-i18n="s5_d">Френч, малюнки, втирка, наліпки — за вашим референсом.</p>
+          <div class="meta"><span data-i18n="s5_m">від 15 хв</span><span class="price" data-i18n="s5_p">від 30 ₴</span></div>
+        </article>
+        <article class="svc">
+          <h3 data-i18n="s6_t">Комплекс «руки + ноги»</h3>
+          <p data-i18n="s6_d">Манікюр і педикюр з покриттям за один візит, два майстри одночасно.</p>
+          <div class="meta"><span data-i18n="s6_m">2 год</span><span class="price">1 500 ₴</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="why_title">Чому обирають нас</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item"><div class="ico">✓</div><h3 data-i18n="w1_t">Стерильність</h3><p data-i18n="w1_d">Інструменти проходять повний цикл обробки та стерилізації після кожного клієнта.</p></div>
+        <div class="why-item"><div class="ico">◆</div><h3 data-i18n="w2_t">Стійке покриття</h3><p data-i18n="w2_d">Даємо гарантію 7 днів: відколи виправимо безкоштовно.</p></div>
+        <div class="why-item"><div class="ico">◷</div><h3 data-i18n="w3_t">Без запізнень</h3><p data-i18n="w3_d">Записуємо з запасом часу, щоб ви не чекали в черзі.</p></div>
+        <div class="why-item"><div class="ico">☕</div><h3 data-i18n="w4_t">Затишно</h3><p data-i18n="w4_d">Кава, чай і спокійна атмосфера в самому центрі міста.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="how_title">Як записатися</h2>
+        <p data-i18n="how_sub">Без дзвінків і очікування на лінії.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3 data-i18n="st1_t">Напишіть нам</h3><p data-i18n="st1_d">Натисніть кнопку Telegram або WhatsApp — повідомлення вже заповнене.</p></div>
+        <div class="step"><h3 data-i18n="st2_t">Оберіть час</h3><p data-i18n="st2_d">Адміністратор запропонує вільні вікна протягом 10 хвилин.</p></div>
+        <div class="step"><h3 data-i18n="st3_t">Отримайте нагадування</h3><p data-i18n="st3_d">За день до візиту нагадаємо про запис і адресу.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head"><h2 data-i18n="faq_title">Часті питання</h2></div>
+      <div class="faq">
+        <details open><summary data-i18n="q1">Скільки тримається покриття?</summary><p data-i18n="a1">Зазвичай 3–4 тижні. Якщо протягом 7 днів з'явиться відкол — виправимо безкоштовно.</p></details>
+        <details><summary data-i18n="q2">Чи можна прийти з дитиною?</summary><p data-i18n="a2">Так, у нас є дитячий манікюр без покриття та з безпечним лаком.</p></details>
+        <details><summary data-i18n="q3">Як скасувати або перенести запис?</summary><p data-i18n="a3">Напишіть у той самий чат щонайменше за 3 години — перенесемо без доплат.</p></details>
+        <details><summary data-i18n="q4">Які способи оплати?</summary><p data-i18n="a4">Готівка або оплата карткою на місці.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <div class="cta">
+        <h2 data-i18n="cta_title">Запишіться на зручний час</h2>
+        <p data-i18n="cta_sub">Відповідаємо щодня з 9:00 до 21:00.</p>
+        <div class="btns">
+          <a class="btn btn-primary js-tg" href="#" data-i18n="cta_tg">Написати в Telegram</a>
+          <a class="btn btn-ghost js-wa" href="#" data-i18n="cta_wa">Написати у WhatsApp</a>
+        </div>
+        <div class="contacts">
+          <span data-i18n="addr">📍 Львів, центр (демо-адреса)</span>
+          <span>☎ +380 00 000 00 00</span>
+          <span data-i18n="hours">🕘 Щодня 9:00–21:00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © Lumi Nails
+    <br><span class="demo-note" data-i18n="demo">Демо-проєкт для портфоліо: бренд, ціни й контакти вигадані</span>
+  </div>
+</footer>
+
+<a class="btn btn-primary sticky-book js-book" href="#book" data-i18n="book_tg">Записатися в Telegram</a>
+
+<script>
+  // Prefilled booking messages (demo: placeholder contacts)
+  const TG_USERNAME = "lumi_nails_demo";
+  const WA_NUMBER = "380000000000";
+  const msg = {
+    uk: "Привіт! Хочу записатися на манікюр. Підкажіть, будь ласка, вільний час.",
+    en: "Hi! I'd like to book a manicure. Could you tell me the available times?"
+  };
+
+  const dict = {
+    en: {
+      nav_services:"Services", nav_why:"Why us", nav_how:"How to book", book:"Book now",
+      eyebrow:"Nail studio · Lviv city centre",
+      hero_title:"Neat manicure <em>that lasts</em> 3–4 weeks",
+      hero_lead:"Sterile tools, quality materials and experienced artists. Book in 30 seconds via Telegram or WhatsApp.",
+      book_tg:"Book via Telegram", see_prices:"See prices",
+      stat1:"weeks of wear", stat2:"colour shades", stat3:"days a week",
+      card_title:"Next free slot", card_text:"today at 4:30 pm",
+      services_title:"Services & prices", services_sub:"Fixed prices, no hidden extras. Removal of old coating is included.",
+      s1_t:"Manicure + gel polish", s1_d:"Combined manicure, levelling and long-lasting gel polish.", s1_m:"1 h 30 min",
+      s2_t:"Nail extensions", s2_d:"Gel extensions in any shape and length, single-colour coating.", s2_m:"2 h 30 min",
+      s3_t:"Pedicure + gel polish", s3_d:"Foot and toe care, gel polish coating, moisturising cream.", s3_m:"1 h 45 min",
+      s4_t:"Manicure without polish", s4_d:"Cuticle and nail shape care for a natural look.", s4_m:"45 min",
+      s5_t:"Nail art", s5_d:"French, drawings, chrome, stickers — from your reference.", s5_m:"from 15 min", s5_p:"from 30 ₴",
+      s6_t:"Hands + feet combo", s6_d:"Manicure and pedicure with polish in one visit, two artists at once.", s6_m:"2 h",
+      why_title:"Why clients choose us",
+      w1_t:"Sterile", w1_d:"Tools go through full cleaning and sterilisation after every client.",
+      w2_t:"Long-lasting", w2_d:"7-day guarantee: chips are fixed for free.",
+      w3_t:"On time", w3_d:"We schedule with a buffer so you never wait.",
+      w4_t:"Cosy", w4_d:"Coffee, tea and a calm atmosphere right in the city centre.",
+      how_title:"How to book", how_sub:"No calls, no waiting on the line.",
+      st1_t:"Message us", st1_d:"Tap Telegram or WhatsApp — the message is already filled in.",
+      st2_t:"Pick a time", st2_d:"Our admin offers free slots within 10 minutes.",
+      st3_t:"Get a reminder", st3_d:"We remind you about the visit and address a day before.",
+      faq_title:"FAQ",
+      q1:"How long does the polish last?", a1:"Usually 3–4 weeks. If it chips within 7 days, we fix it for free.",
+      q2:"Can I come with my child?", a2:"Yes, we offer kids' manicure with or without safe polish.",
+      q3:"How do I cancel or reschedule?", a3:"Write in the same chat at least 3 hours before — we'll move it at no charge.",
+      q4:"How can I pay?", a4:"Cash or card on site.",
+      cta_title:"Book a time that suits you", cta_sub:"We reply every day from 9:00 to 21:00.",
+      cta_tg:"Message on Telegram", cta_wa:"Message on WhatsApp",
+      addr:"📍 Lviv, city centre (demo address)", hours:"🕘 Daily 9:00–21:00",
+      demo:"Portfolio demo project: brand, prices and contacts are fictional"
+    }
+  };
+
+  // remember original Ukrainian texts
+  const nodes = document.querySelectorAll("[data-i18n],[data-i18n-html]");
+  nodes.forEach(n => { n.dataset.uk = n.hasAttribute("data-i18n-html") ? n.innerHTML : n.textContent; });
+
+  let lang = "uk";
+  function setLang(l){
+    lang = l;
+    document.documentElement.lang = l === "uk" ? "uk" : "en";
+    nodes.forEach(n => {
+      const key = n.getAttribute("data-i18n") || n.getAttribute("data-i18n-html");
+      const val = l === "uk" ? n.dataset.uk : (dict.en[key] ?? n.dataset.uk);
+      if (n.hasAttribute("data-i18n-html")) n.innerHTML = val; else n.textContent = val;
+    });
+    document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
+    updateLinks();
+  }
+  function updateLinks(){
+    const text = encodeURIComponent(msg[lang]);
+    document.querySelectorAll(".js-tg").forEach(a => a.href = `https://t.me/${TG_USERNAME}?text=${text}`);
+    document.querySelectorAll(".js-wa").forEach(a => a.href = `https://wa.me/${WA_NUMBER}?text=${text}`);
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  updateLinks();
+</script>
+</body>
+</html>
